@@ -8,6 +8,10 @@
   <meta property="og:title" content="Daniel A Jewellery Skool Community | Jewellery Business & Repair Training" />
   <meta property="og:description" content="Learn jewellery from the bench to the business — repairs, sales, pricing, laser welding, casting, 3D printing and more, taught from real shop experience." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://learn.danielajewellery.ca/" />
+  <link rel="canonical" href="https://learn.danielajewellery.ca/" />
+  <meta name="theme-color" content="#FFF9EF" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,3 26,12 16,29 6,12' fill='%234FB3F0'/%3E%3Cpolygon points='16,3 21,12 16,29 11,12' fill='%23fff' opacity='.35'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +19,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ══════════ NAV ══════════ -->
   <nav class="nav" id="nav">
@@ -25,6 +31,7 @@
       Daniel&nbsp;A&nbsp;Jewellery
     </a>
     <div class="nav__links">
+      <a href="#intro">Intro</a>
       <a href="#who">Who It's For</a>
       <a href="#learn">Curriculum</a>
       <a href="#path">Skill Path</a>
@@ -32,6 +39,18 @@
     </div>
     <!-- TODO: replace # with your real Skool invite link -->
     <a href="#join" class="btn btn--small btn--gold magnetic">Join Now ✨</a>
+    <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="nav__burger-open" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="nav__burger-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="nav__menu" id="mobileMenu" hidden>
+      <a href="#intro">Intro</a>
+      <a href="#who">Who It's For</a>
+      <a href="#learn">Curriculum</a>
+      <a href="#path">Skill Path</a>
+      <a href="#community">Community</a>
+      <a href="#join" class="btn btn--gold nav__menu-join">Join the Community ✨</a>
+    </div>
   </nav>
 
   <!-- ══════════ 1. HERO ══════════ -->
@@ -149,7 +168,28 @@
     <div class="hero__scrollcue pop-item" aria-hidden="true"><span></span></div>
   </header>
 
-  <main>
+  <main id="main">
+
+  <!-- ══════════ 1.5 INTRO VIDEO ══════════ -->
+  <section class="section intro" id="intro">
+    <div class="section__head">
+      <span class="kicker kicker--sky">Watch the intro</span>
+      <h2 class="section__title">Press Play. Enter the <em>Jewellery World.</em></h2>
+      <p class="section__sub">A 30-second animated tour of everything inside the community — from the bench to the business.</p>
+    </div>
+
+    <div class="intro__frame reveal-card" id="introFrame">
+      <button class="intro__poster" id="introPoster" aria-label="Play the 30-second intro video">
+        <span class="intro__poster-gems" aria-hidden="true"><i>💎</i><i>💍</i><i>🔥</i><i>⛓️</i><i>✨</i></span>
+        <span class="intro__play magnetic">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#fff" opacity=".95"/><polygon points="24,18 46,30 24,42" fill="#F6B73C"/></svg>
+          Play the Intro
+        </span>
+        <span class="intro__poster-hint">30 seconds · bright · loud-optional ✨</span>
+      </button>
+      <!-- intro-video.html iframe is injected here on click (see script.js) -->
+    </div>
+  </section>
 
   <!-- ══════════ 2. WHO THIS IS FOR ══════════ -->
   <section class="section who" id="who">

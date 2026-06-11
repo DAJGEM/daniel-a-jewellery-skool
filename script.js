@@ -58,8 +58,15 @@ MODULES.forEach((m, i) => {
         <p>${m.desc}</p>
       </div>
     </div>`;
-  // tap-to-flip for touch devices
+  // tap-to-flip for touch devices, Enter/Space for keyboard
+  card.tabIndex = 0;
   card.addEventListener("click", () => card.classList.toggle("is-flipped"));
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      card.classList.toggle("is-flipped");
+    }
+  });
   moduleGrid.appendChild(card);
 });
 
@@ -112,18 +119,58 @@ const pathDraw = document.getElementById("pathDraw");
 pathDraw.setAttribute("d", d);
 
 /* ══════════════════════════════════════
+   ALWAYS-ON BEHAVIOUR (works with and without animation)
+   ══════════════════════════════════════ */
+
+/* hero title: split words so the gradient shine shows for everyone */
+const heroTitle = document.getElementById("heroTitle");
+const SHINE_WORDS = ["bench", "business."];
+heroTitle.innerHTML = heroTitle.textContent.trim().split(/\s+/).map(w => {
+  const shine = SHINE_WORDS.includes(w.toLowerCase()) ? " word--shine" : "";
+  return `<span class="word${shine}">${w}</span>`;
+}).join(" ");
+
+/* mobile menu */
+const navBurger = document.getElementById("navBurger");
+const mobileMenu = document.getElementById("mobileMenu");
+if (navBurger && mobileMenu) {
+  const setMenu = open => {
+    mobileMenu.hidden = !open;
+    navBurger.classList.toggle("is-open", open);
+    navBurger.setAttribute("aria-expanded", String(open));
+    navBurger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  navBurger.addEventListener("click", () => setMenu(mobileMenu.hidden));
+  mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+}
+
+/* anchor links: block the "#" placeholder, smooth-scroll when motion is allowed */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener("click", e => {
+    const id = a.getAttribute("href");
+    if (id === "#") { e.preventDefault(); return; } // placeholder link — swap for the real Skool URL
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+  });
+});
+
+/* reduced motion: show final counter values instead of animating from 0 */
+if (prefersReduced) {
+  document.querySelectorAll(".counter").forEach(el => {
+    el.textContent = (+el.dataset.target).toLocaleString("en-US");
+  });
+}
+
+/* ══════════════════════════════════════
    ANIMATIONS — skipped entirely for reduced-motion users
    ══════════════════════════════════════ */
 if (!prefersReduced) {
 
   /* ─── Hero entrance ─── */
-  const heroTitle = document.getElementById("heroTitle");
-  const SHINE_WORDS = ["bench", "business."];
-  heroTitle.innerHTML = heroTitle.textContent.trim().split(/\s+/).map(w => {
-    const shine = SHINE_WORDS.includes(w.toLowerCase()) ? " word--shine" : "";
-    return `<span class="word${shine}">${w}</span>`;
-  }).join(" ");
-
   const intro = gsap.timeline({ defaults: { ease: "back.out(1.7)" } });
   intro
     .from(".nav", { y: -70, opacity: 0, duration: .7, ease: "power3.out" })
@@ -375,17 +422,24 @@ if (!prefersReduced) {
     }
   });
 
-  /* ─── Smooth-scroll for anchor CTAs (native fallback exists via CSS) ─── */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener("click", e => {
-      const id = a.getAttribute("href");
-      if (id === "#") { e.preventDefault(); return; } // placeholder link — swap for the real Skool URL
-      if (id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+} /* end !prefersReduced */
+
+/* ══════════════════════════════════════
+   1.5 INTRO VIDEO — lazy-load the standalone player on click
+   (intro-video.html is also recordable on its own, fullscreen)
+   ══════════════════════════════════════ */
+const introFrame = document.getElementById("introFrame");
+const introPoster = document.getElementById("introPoster");
+if (introFrame && introPoster) {
+  introPoster.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.src = "intro-video.html?autoplay=1";
+    iframe.title = "Daniel A Jewellery Skool community intro video";
+    iframe.allow = "autoplay; fullscreen";
+    introFrame.appendChild(iframe);
+    gsap.to(introPoster, {
+      autoAlpha: 0, scale: 1.04, duration: .5, ease: "power2.in",
+      onComplete: () => introPoster.remove()
     });
   });
-
-} /* end !prefersReduced */
+}
